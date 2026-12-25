@@ -6,8 +6,33 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    <link rel="stylesheet" href="/_hej/style.css" fetchpriority="high">
+    <link rel="stylesheet" href="/_hej/style.css">
     <style>
+        /* Prefer small Latin faces. The shared stylesheet provides full coverage. */
+        @font-face {
+            font-family: "Uncut Sans";
+            src: url("/fonts/Uncut/UncutSans-Regular-latin-v1.woff2") format("woff2");
+            font-weight: 400;
+            font-display: swap;
+            unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+2010-2027, U+2039-203A, U+20AC, U+2122, U+2190-2199, U+2212;
+        }
+        @font-face {
+            font-family: "Uncut Sans";
+            src: url("/fonts/Uncut/UncutSans-Medium-latin-v1.woff2") format("woff2");
+            font-weight: 500;
+            font-display: swap;
+            unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+2010-2027, U+2039-203A, U+20AC, U+2122, U+2190-2199, U+2212;
+        }
+        @font-face {
+            font-family: "Uncut Sans";
+            src: url("/fonts/Uncut/UncutSans-Bold-latin-v1.woff2") format("woff2");
+            font-weight: 700;
+            font-display: swap;
+            unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+2010-2027, U+2039-203A, U+20AC, U+2122, U+2190-2199, U+2212;
+        }
+        /* The legacy sheet references a missing Light face for banner text. */
+        .g--banner-01 .g--banner-01__title strong,
+        .g--banner-01 .g--banner-01__title_white { font-weight: 400; }
         /* Keep the legacy timeline and cursor hooks, but never cover or
            re-hide the heading while the animation waits for images. */
         .c--preloader-a { display: none !important; }
@@ -159,7 +184,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="c--header-a__wrapper">
                     <div class="c--header-a__wrapper__item-left" style="display: flex; align-items: center;">
                         <a href="/" class="c--brand-a" aria-label="Ciao! homepage">
-                            <img class="c--brand-a__media wave" src="https://cdn.ciaobang.com/svg/section_intro.svg" alt="ciaoform-min">
+                            <img class="c--brand-a__media wave" src="/image/hand.webp" width="160" height="160" alt="ciaoform-min">
                             <img class="c--brand-a__media" src="https://cdn.ciaobang.com/svg/section_outro.svg" alt="ciaoform-min">
                         </a>
                     </div>
@@ -346,9 +371,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <div class="f--col-10 f--col-tabletl-12">
                             <h2 class="f--font-b text-center font--bold">
                                 <span>Ciao!</span> is a growing place for everyone <div class="c--media-i"><img
-                                        class="c--media-i__media" width="1000" height="1000" src="/lottie-404.webp"
+                                        class="c--media-i__media" width="1000" height="1000" src="/inline-wave.webp"
                                         alt="ciaoforms" loading="lazy" decoding="async"></div> who want to learn and work <div class="c--media-i"><img
-                                        class="c--media-i__media" width="1000" height="1000" src="/lottie-404.webp"
+                                        class="c--media-i__media" width="1000" height="1000" src="/inline-wave.webp"
                                         alt="ciaoforms" loading="lazy" decoding="async"></div> with great people.
                             </h2>
                         </div>
@@ -458,6 +483,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
             </section>
 
+            <!-- Keep logo URLs in srcset. The legacy loader force-fetches every
+                 img.src before initializing the menu, even for lazy images. -->
             <section class="f--pb-7 f--pb-tablets-5 f--background-a">
                 <div class="c--marquee-d">
                 <div class="f--container f--container--fluid">
@@ -466,137 +493,137 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             <div class="c--marquee-d__wrapper js--marquee-a" data-speed="0.5" data-reversed="false">
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Apple.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Apple.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Amazon.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Amazon.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Accenture.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Accenture.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/berkley.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/berkley.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Citi.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Citi.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/coca-cola.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/coca-cola.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Deloitte.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Deloitte.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Disney.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Disney.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/ETHz.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/ETHz.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Google.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Google.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/IBM.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/IBM.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Intel.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Intel.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/JP Morgan.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/JP%20Morgan.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Louis Vuitton.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Louis%20Vuitton.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Meta.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Meta.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Microsoft.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Microsoft.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/miro.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/miro.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/MIT.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/MIT.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Netflix.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Netflix.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Oracle.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Oracle.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Porsche.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Porsche.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Samsung.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Samsung.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Sony.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Sony.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Tesla.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Tesla.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Uber.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Uber.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Visa.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Visa.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>                                
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/yale.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/yale.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                         </div>
@@ -604,6 +631,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
             </div>
             </section>
+            <!-- Keep logo URLs in srcset. The legacy loader force-fetches every
+                 img.src before initializing the menu, even for lazy images. -->
             <section class="f--pb-7 f--pb-tablets-5 f--background-a">
                 <div class="c--marquee-d">
                 <div class="f--container f--container--fluid">
@@ -612,137 +641,137 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             <div class="c--marquee-d__wrapper js--marquee-a" data-speed="0.5" data-reversed="true">
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/coca-cola.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/coca-cola.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Tesla.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Tesla.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/MIT.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/MIT.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Uber.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Uber.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Microsoft.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Microsoft.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Visa.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Visa.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>                                
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/yale.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/yale.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Google.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Google.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Deloitte.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Deloitte.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Disney.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Disney.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/ETHz.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/ETHz.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Apple.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Apple.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Accenture.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Accenture.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/berkley.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/berkley.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Citi.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Citi.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/miro.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/miro.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Netflix.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Netflix.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Oracle.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Oracle.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Porsche.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Porsche.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Amazon.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Amazon.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Sony.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Sony.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/IBM.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/IBM.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Samsung.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Samsung.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/JP Morgan.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/JP%20Morgan.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Louis Vuitton.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Louis%20Vuitton.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Intel.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Intel.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                                 <div class="c--marquee-d__wrapper__item">
                                     <img class="c--marquee-d__wrapper__item__media"
-                                        src="https://cdn.ciaobang.com/image/companies/Meta.svg"
+                                        srcset="https://cdn.ciaobang.com/image/companies/Meta.svg"
                                         alt="Ciao!" width="750" height="750" style="aspect-ratio: 750 / 750 " loading="lazy">
                                 </div>
                         </div>

@@ -16,7 +16,8 @@ try {
       });
     });
     await page.addInitScript(() => { window.forms = []; });
-    // The title should be readable even if the animation bundle never arrives.
+    // The critical styles should work without either legacy asset.
+    await page.route('**/_hej/style.css', route => route.abort());
     await page.route('**/_hej/main.js', route => route.abort());
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     assert.equal(await page.locator('.c--preloader-a').isVisible(), false);
@@ -42,6 +43,26 @@ try {
       target: '.g--form-hubspot-01',
     }]);
     await page.close();
+
+    // With the animation bundle enabled, its image scan must not eagerly
+    // request the below-fold logos. Use a local response for the logo check.
+    const normal = await browser.newPage({ baseURL, viewport: { width, height: 900 } });
+    let logos = 0;
+    await normal.route('**/image/companies/**', route => {
+      logos++;
+      return route.fulfill({
+        contentType: 'image/svg+xml',
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"/>',
+      });
+    });
+    await normal.goto('/');
+    await normal.waitForFunction(() => window.customScroll);
+    assert.equal(logos, 0);
+    const first = normal.locator('.c--marquee-d img').first();
+    await first.evaluate(img => img.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await normal.waitForFunction(() => document.querySelector('.c--marquee-d img').naturalWidth > 0);
+    assert.ok(logos > 0);
+    await normal.close();
   }
 } finally {
   await browser.close();

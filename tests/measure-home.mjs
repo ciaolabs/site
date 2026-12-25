@@ -1,7 +1,9 @@
 // Pass one or more local origins. Each navigation starts in a fresh context.
 import { chromium } from 'playwright-core';
 
-const origins = process.argv.slice(2);
+// Use --menu for a separate interaction pass. Input terminates LCP tracking.
+const menu = process.argv.includes('--menu');
+const origins = process.argv.slice(2).filter(arg => arg !== '--menu');
 if (!origins.length) throw new Error('Pass the URL(s) of the builds to measure.');
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
@@ -18,6 +20,29 @@ try {
         await cdp.send('Network.emulateNetworkConditions', {
           offline: false, latency: 75, downloadThroughput: 500000, uploadThroughput: 250000,
         });
+        if (menu) {
+          await page.addInitScript(() => {
+            const timer = setInterval(() => {
+              if (document.body?.classList.contains('nav-active')) {
+                window.menuOpened = Math.round(performance.now());
+                clearInterval(timer);
+                return;
+              }
+              const button = document.querySelector('.c--burger-a');
+              if (!button || !performance.getEntriesByName('first-contentful-paint').length) return;
+              const { x, y, width, height } = button.getBoundingClientRect();
+              if (button.contains(document.elementFromPoint(x + width / 2, y + height / 2))) {
+                button.click();
+              }
+            }, 50);
+          });
+          await page.goto(origin, { waitUntil: 'commit' });
+          await page.waitForFunction(() => window.menuOpened);
+          const opened = await page.evaluate(() => window.menuOpened);
+          console.log(JSON.stringify({ origin, width, run, opened }));
+          await page.close();
+          continue;
+        }
         let bytes = 0;
         cdp.on('Network.loadingFinished', event => { bytes += event.encodedDataLength; });
         await page.addInitScript(() => {
