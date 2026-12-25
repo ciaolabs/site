@@ -6,6 +6,35 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+    <link rel="stylesheet" href="/_hej/style.css" fetchpriority="high">
+    <style>
+        /* Keep the legacy timeline and cursor hooks, but never cover or
+           re-hide the heading while the animation waits for images. */
+        .c--preloader-a { display: none !important; }
+        .c--hero-grid-a .js-wa { opacity: 1 !important; transform: none !important; }
+        /* Until the animation bundle is ready the menu has no inline styles. */
+        body.early-menu.nav-active .c--nav-a { pointer-events: auto; }
+        body.early-menu.nav-active .c--nav-a__bg-items,
+        body.early-menu.nav-active .c--nav-a__ft-items,
+        body.early-menu.nav-active .c--nav-a__ft-items__wrapper__item { opacity: 1; }
+    </style>
+    <script>
+        // The animated menu prevents default on the button. Handle only
+        // earlier clicks, using the same open state for a seamless handoff.
+        document.addEventListener('click', function earlyMenu(event) {
+            const button = event.target.closest('.c--burger-a');
+            if (!button) return;
+            if (event.defaultPrevented) {
+                document.body.classList.remove('early-menu');
+                document.removeEventListener('click', earlyMenu);
+                return;
+            }
+            const open = button.classList.toggle('c--burger-a--is-active');
+            document.body.classList.toggle('early-menu', open);
+            document.body.classList.toggle('nav-active', open);
+        });
+    </script>
+
     <!-- Primary Meta Tags -->
     <title>Digital Network | Ciao!</title>
     <meta name="title" content="Digital Network | Ciao!">
@@ -43,7 +72,7 @@
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.fetchPriority="low";j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-N547V42J');</script>
 <!-- End Google Tag Manager -->
@@ -63,9 +92,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "url" : "https://ciaobang.com/"
     }
     </script>
-    <link rel="preload" href="/fonts/Uncut/UncutSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-    <link rel="preload" href="/fonts/Uncut/UncutSans-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-    <link rel="stylesheet" href="/_hej/style.css" />
     <script type="module" src="/_hej/main.js"></script>
     <script type="speculationrules">
     {
@@ -81,17 +107,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-    <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/47566911.js"></script>
+    <script type="text/javascript" id="hs-script-loader" async defer fetchpriority="low" src="//js.hs-scripts.com/47566911.js"></script>
     <!-- SEO -->
 
-    <!-- preloader only trigger once   -->
+    <!-- Preserve the legacy preload hooks without downloading a hidden animation. -->
     <div class="c--preloader-a">
         <div class="c--preloader-a__media-wrapper">
-            <img class="c--preloader-a__media-wrapper__media f--ar" src="/preloader.webp" alt="preloader" width="1000"
+            <img class="c--preloader-a__media-wrapper__media f--ar" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width="1000"
                 height="1000" style="aspect-ratio: 1000 / 1000 ">
         </div>
     </div>
-    <!-- preloader only trigger once   -->
 
 
     <!-- transitions -->
@@ -751,13 +776,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <h3 class="f--font-d f--color-a font--bold f--sp-c">Tell us about your project</h3>
 
                 <div class="g--form-hubspot-01 js--hubspot">
-                    <script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js" defer></script>
-                    <script>document.addEventListener("DOMContentLoaded", function () { hbspt.forms.create({
-                        target: ".g--form-hubspot-01",
-                            region: "na1",
-                            portalId: "47566911",
-                            formId: "904f0ca6-39c8-47f8-97d2-8f7cd7911d4f"
-                        }); });</script>
+                    <script defer src="/modal-form.js" data-portal-id="47566911" data-form-id="904f0ca6-39c8-47f8-97d2-8f7cd7911d4f"></script>
                 </div>
             </div>
             <button class="g--modal-01__btn" tf-ds-modal-close="modal-1" aria-label="Close">
