@@ -1,6 +1,10 @@
-const fallbackHost = 'ciaobang.pages.dev';
+const fallbackHosts = new Map([
+  ['ciaobang.com', 'ciaobang.pages.dev'],
+  ['www.ciaobang.com', 'ciaobang.pages.dev'],
+  ['platform.ciaobang.com', 'platform.ciaobang.pages.dev'],
+]);
 
-function redirectToPages(url) {
+function redirectToPages(url, fallbackHost) {
   url.protocol = 'https:';
   url.hostname = fallbackHost;
   url.port = '';
@@ -13,26 +17,31 @@ function redirectToPages(url) {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.hostname !== 'ciaobang.com' && url.hostname !== 'www.ciaobang.com') {
+    const fallbackHost = fallbackHosts.get(url.hostname);
+    if (!fallbackHost) {
       return new Response('Not found', { status: 404 });
     }
 
-    const options = { redirect: 'manual' };
-    if (request.method !== 'GET' && request.method !== 'HEAD') {
+    const isPlatform = url.hostname === 'platform.ciaobang.com';
+    const options = { redirect: 'manual', ...(isPlatform ? { cache: 'no-store' } : {}) };
+    const platformSessionRequest = isPlatform && (
+      url.pathname === '/callback' || url.pathname === '/api' || url.pathname.startsWith('/api/')
+    );
+    if (platformSessionRequest || (request.method !== 'GET' && request.method !== 'HEAD')) {
       return fetch(request, options);
     }
 
     try {
       const response = await fetch(request, options);
-      if (response.status >= 500) return redirectToPages(url);
+      if (response.status >= 500) return redirectToPages(url, fallbackHost);
       if (response.status !== 404) return response;
 
       // GitHub Pages also returns 404 when an entire custom-domain site is offline.
       const homepage = await fetch(new URL('/', url), { ...options, method: 'HEAD' });
-      if (homepage.status === 404 || homepage.status >= 500) return redirectToPages(url);
+      if (homepage.status === 404 || homepage.status >= 500) return redirectToPages(url, fallbackHost);
       return response;
     } catch {
-      return redirectToPages(url);
+      return redirectToPages(url, fallbackHost);
     }
   },
 };

@@ -64,7 +64,7 @@ for (const [file, text] of documents) {
     .replace(cdnAssets, (reference) => publicPath(assetPath(reference)))
     .replace(/<link\s+rel="preconnect"\s+href="https:\/\/cdn\.ciaobang\.com"\s*\/?>/g, '')
     .replace(/https:\/\/(?:www\.)?ciaobang\.com(?=[/?#"\s<]|$)/g, pagesOrigin)
-    .replaceAll('https://platform.ciaobang.com', 'https://ciao-platform.vercel.app')
+    .replaceAll('https://platform.ciaobang.com', 'https://platform.ciaobang.pages.dev')
     .replace(/src="\/(?:image\/)?ciao-placeholder\.jpg"/g, 'src="/cdn-assets/image/ciao-placeholder.png"')
     .replaceAll('content="/cdn-assets/', `content="${pagesOrigin}/cdn-assets/`);
   if (text !== result) await writeFile(file, result);
