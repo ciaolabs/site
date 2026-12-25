@@ -3,6 +3,8 @@ const fallbackHosts = new Map([
   ['www.ciaobang.com', 'ciaobang.pages.dev'],
   ['platform.ciaobang.com', 'platform.ciaobang.pages.dev'],
 ]);
+const originFetch = Object.freeze({ redirect: 'manual' });
+const platformFetch = Object.freeze({ redirect: 'manual', cache: 'no-store' });
 
 function redirectToPages(url, fallbackHost) {
   url.protocol = 'https:';
@@ -23,7 +25,7 @@ export default {
     }
 
     const isPlatform = url.hostname === 'platform.ciaobang.com';
-    const options = { redirect: 'manual', ...(isPlatform ? { cache: 'no-store' } : {}) };
+    const options = isPlatform ? platformFetch : originFetch;
     const platformSessionRequest = isPlatform && (
       url.pathname === '/callback' || url.pathname === '/api' || url.pathname.startsWith('/api/')
     );
